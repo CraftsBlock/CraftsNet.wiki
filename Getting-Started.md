@@ -75,7 +75,7 @@ public class MyAddon extends Addon {
 ```
 
 After that you'll need to create a addon.json, which is located in your resources folder. (This file must be located in the root of the comiled jar)
-The advanced schema for the addon.json can be found here: https://example.com
+The advanced schema for the addon.json can be found here: https://github.com/CraftsBlock/CraftsNet/wiki/addon.json
 
 ```json
 {
