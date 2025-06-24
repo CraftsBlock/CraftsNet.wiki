@@ -70,7 +70,10 @@ public class MyWebsocket implements SocketHandler {
 
 ## Message Types
 
-A websocket message handler can receive the follwing message types:
+> [!WARNING]
+> The message type does not apply a filter for the specific handler. It is just a way to get the desired format faster. If you only want to receive text, please set the appropriate filter with the RequireMessageType annotation
+
+A websocket message handler can receive the follwing message types.
 
 | Message Type   | 2<sup>nd</sup> Parameter                     |
 |----------------|----------------------------------------------|
