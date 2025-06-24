@@ -1,6 +1,8 @@
 # Routes
 
-Each route handler class can contain one or more route handlers. A route handler must be a method whose first parameter is an `Exchange`, which contains all the information about the incoming request. In addition, a route handler must be provided with the annotation `Route`, which contains information about the path of the route. The `Route` annotation can also be present in the class to specify a higher-level route.
+Each route handler class can contain one or more route handler. A route handler must be a method whose first parameter is an `Exchange`, which contains all the information about the incoming request.
+
+In addition, a route handler must be provided with the annotation `Route`, which contains information about the path of the route. The `Route` annotation can also be present in the class to specify a higher-level route.
 
 ```java
 import de.craftsblock.craftsnet.api.http.Exchange;
@@ -36,7 +38,9 @@ public class MyRoute implements RequestHandler {
 
 # Websockets
 
-Each websocket handler class can contain one or more websocket message handlers. A websocket message handler must be a method whose first parameter is an `SocketExchange`, which contains all the information about the incoming message, client and the websocket server. In addition, a websocket message handler must be provided with the annotation `Socket`, which contains information about the path of the websocket. The `Socket` annotation can also be present in the class to specify a higher-level websocket path.
+Each websocket handler class can contain one or more websocket message handler. A websocket message handler must be a method whose first parameter is an `SocketExchange`, which contains all the information about the incoming message, client and the websocket server. The second parameter is the message, all available message types are listed [here](#message-types).
+
+In addition, a websocket message handler must be provided with the annotation `Socket`, which contains information about the path of the websocket. The `Socket` annotation can also be present in the class to specify a higher-level websocket path.
 
 ```java
 import de.craftsblock.craftsnet.api.websocket.SocketExchange;
@@ -63,6 +67,18 @@ public class MyWebsocket implements SocketHandler {
 | Domain             | A list of domains which the websocket message handler replies to.                    | 2.3.0 |
 | ProcessPriority    | The priority of the invocation of the handler.                                       | 3.0.1 |
 | RequireMessageType | The message type the socket message handler can accept. (May only be TEXT or BINARY) | 3.0.5 |
+
+## Message Types
+
+A websocket message handler can receive the follwing message types:
+
+| Message Type   | 2<sup>nd</sup> Parameter                     |
+|----------------|----------------------------------------------|
+| TEXT           | String                                       |
+| TEXT & BINARY  | byte[]                                       |
+| TEXT & BINARY  | de.craftsblock.craftsnet.utils.ByteBuffer    |
+| TEXT & BINARY  | de.craftsblock.craftsnet.api.websocket.Frame |
+
 
 # Register Endpoints
 Your newly created endpoints must be registered using the endpoint registry or using the auto register system.
